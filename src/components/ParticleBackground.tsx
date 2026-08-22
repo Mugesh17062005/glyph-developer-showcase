@@ -1,26 +1,27 @@
-import { useEffect, useMemo, useState } from "react";
-import Particles, { initParticlesEngine } from "@tsparticles/react";
+import { useMemo } from "react";
+import type { Engine } from "@tsparticles/engine";
+import Particles, { ParticlesProvider, useParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
 /** Interactive particle field rendered behind all content. */
+const initEngine = async (engine: Engine) => {
+  await loadSlim(engine);
+};
+
 export default function ParticleBackground() {
-  const [ready, setReady] = useState(false);
+  return (
+    <ParticlesProvider init={initEngine}>
+      <ParticleField />
+    </ParticlesProvider>
+  );
+}
+
+function ParticleField() {
+  const { loaded } = useParticlesProvider();
   const isMobile = useIsMobile();
   const reducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    let active = true;
-    initParticlesEngine(async (engine) => {
-      await loadSlim(engine);
-    }).then(() => {
-      if (active) setReady(true);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const options = useMemo(
     () => ({
@@ -64,7 +65,7 @@ export default function ParticleBackground() {
     [isMobile, reducedMotion],
   );
 
-  if (!ready) return null;
+  if (!loaded) return null;
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
