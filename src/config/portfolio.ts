@@ -30,10 +30,10 @@ export const socialLinks = {
 
 /** Stats shown in the About section — update with your real numbers. */
 export const stats = [
-  { label: "Projects Completed", value: 0, suffix: "+" },
-  { label: "Technologies", value: 0, suffix: "+" },
-  { label: "Years Coding", value: 0, suffix: "" },
-  { label: "Certifications", value: 0, suffix: "" },
+  { label: "Projects Completed", value: 24, suffix: "+" },
+  { label: "Technologies", value: 18, suffix: "+" },
+  { label: "Years Coding", value: 4, suffix: "" },
+  { label: "Certifications", value: 6, suffix: "" },
 ];
 
 export const aboutContent = {
